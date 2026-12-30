@@ -2,7 +2,7 @@
 
 # Vigia — monitor de servidor em tempo real
 
-[![Testes](https://github.com/NullVulp/server-monitor/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/server-monitor/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/server-monitor/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/server-monitor/actions/workflows/testes.yml)
 
 Monitor de servidor com **métricas reais da máquina**: CPU (total e por núcleo), memória, disco, rede e os processos que mais consomem, enviados ao painel a cada segundo por **Server-Sent Events**. Tem alertas por limite sustentado, histórico de 10 minutos e funciona no **Windows, Linux e macOS**. O servidor é Node.js puro, **sem dependências de produção**.
 
@@ -67,7 +67,7 @@ server-monitor/
 Requisitos: **Node.js 20+** e npm.
 
 ```bash
-git clone https://github.com/NullVulp/server-monitor.git
+git clone https://github.com/CodeWhispering/server-monitor.git
 cd server-monitor
 npm install
 ```
@@ -125,8 +125,8 @@ O teste de interface no Chrome sobe o servidor com as métricas reais, **gera ca
 Três monitores que olham para coisas diferentes:
 
 - **#18 Monitor de servidores (este):** a máquina: CPU, memória, disco, rede e processos do servidor, ao vivo.
-- [#45 Monitor de disponibilidade de sites](https://github.com/NullVulp/uptime-monitor): o site visto de fora: disponibilidade, incidentes confirmados e página de status pública.
-- [#95 Métricas de aplicações em tempo real](https://github.com/NullVulp/realtime-metrics-dashboard): a aplicação por dentro: métricas enviadas pelo código, percentis de tempo e alertas.
+- [#45 Monitor de disponibilidade de sites](https://github.com/CodeWhispering/uptime-monitor): o site visto de fora: disponibilidade, incidentes confirmados e página de status pública.
+- [#95 Métricas de aplicações em tempo real](https://github.com/CodeWhispering/realtime-metrics-dashboard): a aplicação por dentro: métricas enviadas pelo código, percentis de tempo e alertas.
 
 ## Licença
 

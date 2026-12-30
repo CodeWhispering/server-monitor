@@ -4,7 +4,7 @@
   "description": "Monitor de servidor em tempo real: CPU, memória, disco, rede e processos reais da máquina, enviados por Server-Sent Events a um painel com alertas. Funciona no Windows, Linux e macOS, sem dependências de produção.",
   "type": "module",
   "private": true,
-  "author": "NullVulp",
+  "author": "CodeWhispering",
   "license": "MIT",
   "scripts": {
     "dev": "node scripts/dev.js",
