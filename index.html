@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vigia — monitor do servidor</title>
+    <meta name="description" content="Monitor de servidor em tempo real: CPU, memória, disco, rede e processos, com alertas." />
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><span class="brand__mark" aria-hidden="true"></span>vigia</div>
+      <div class="host" id="host" aria-live="off"></div>
+      <div class="top__controls">
+        <span class="status" id="status" role="status">conectando…</span>
+        <div class="seg" role="group" aria-label="Janela de tempo" id="windows"></div>
+        <button type="button" class="btn" id="pause" aria-pressed="false">Pausar</button>
+      </div>
+    </header>
+
+    <main class="grid" id="dashboard" hidden>
+      <section class="cards" aria-label="Agora">
+        <article class="card" id="card-cpu"></article>
+        <article class="card" id="card-memory"></article>
+        <article class="card" id="card-disk"></article>
+        <article class="card" id="card-network"></article>
+      </section>
+
+      <section class="panel area-cpu" aria-labelledby="cpu-title">
+        <header class="panel__head">
+          <h2 id="cpu-title">CPU</h2>
+          <button type="button" class="link-btn" data-table="cpu" aria-pressed="false">Ver valores</button>
+        </header>
+        <div class="chart" id="chart-cpu"></div>
+        <div class="cores" id="cores" aria-label="Uso por núcleo"></div>
+      </section>
+
+      <section class="panel area-memory" aria-labelledby="memory-title">
+        <header class="panel__head">
+          <h2 id="memory-title">Memória</h2>
+          <button type="button" class="link-btn" data-table="memory" aria-pressed="false">Ver valores</button>
+        </header>
+        <div class="chart" id="chart-memory"></div>
+      </section>
+
+      <section class="panel area-network" aria-labelledby="network-title">
+        <header class="panel__head">
+          <div>
+            <h2 id="network-title">Rede</h2>
+            <ul class="legend" aria-label="Legenda">
+              <li><span class="swatch swatch--a" aria-hidden="true"></span>Recebendo</li>
+              <li><span class="swatch swatch--b" aria-hidden="true"></span>Enviando</li>
+            </ul>
+          </div>
+          <button type="button" class="link-btn" data-table="network" aria-pressed="false">Ver valores</button>
+        </header>
+        <div class="chart" id="chart-network"></div>
+      </section>
+
+      <section class="panel area-alerts" aria-labelledby="alerts-title">
+        <header class="panel__head"><h2 id="alerts-title">Alertas</h2></header>
+        <ul class="alerts" id="alerts" aria-live="polite"></ul>
+        <form class="rules" id="rules" novalidate>
+          <p class="muted small">Acende quando o valor fica acima do limite pelo tempo indicado.</p>
+          <div id="rule-fields"></div>
+          <label class="check"><input type="checkbox" id="notify" /> Notificar no navegador</label>
+        </form>
+      </section>
+
+      <section class="panel area-procs" aria-labelledby="procs-title">
+        <header class="panel__head">
+          <div>
+            <h2 id="procs-title">Processos</h2>
+            <p class="panel__sub" id="procs-sub">carregando…</p>
+          </div>
+          <label class="check"><input type="checkbox" id="procs-auto" checked /> Atualizar</label>
+        </header>
+        <div class="table-wrap">
+          <table class="table" id="procs">
+            <caption class="sr-only">Processos que mais usam CPU</caption>
+            <thead><tr><th scope="col">Processo</th><th scope="col" class="num">PID</th><th scope="col" class="num">CPU</th><th scope="col" class="num">Memória</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <section class="gate" id="gate" hidden>
+      <form id="token-form" class="gate__box" novalidate>
+        <h1>Este monitor pede um token</h1>
+        <p>O servidor foi iniciado com <code>MONITOR_TOKEN</code>. Informe o mesmo valor para ver os dados.</p>
+        <label for="token">Token</label>
+        <input id="token" type="password" autocomplete="current-password" required aria-describedby="token-error" />
+        <p class="error" id="token-error" role="alert"></p>
+        <button type="submit" class="btn btn--primary">Entrar</button>
+      </form>
+    </section>
+
+    <section class="gate" id="offline" hidden>
+      <div class="gate__box">
+        <h1>Servidor de métricas fora do ar</h1>
+        <p>O painel não conseguiu falar com a API. Inicie com <code>npm start</code> (ou <code>npm run dev</code>) e esta página tenta de novo sozinha.</p>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
